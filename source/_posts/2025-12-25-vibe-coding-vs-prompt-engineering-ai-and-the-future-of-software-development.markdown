@@ -109,7 +109,7 @@ Good prompt engineering looks like good engineering: clear goals, explicit const
 
 This is also a key aspect. Without context, AI is mediocre. With context, it becomes genuinely powerful.
 
-In practice, the biggest gains I’ve seen come from integrations that eliminate friction and surface the *right* information at the right time.
+In practice, the biggest gains I’ve seen come from integrations that remove friction and surface the *right* information at the right time — as well as from well-defined context (knowledge, goals, constraints, assumptions) that can be reused across prompts. Some people call this *context engineering*; to me, it’s simply an extension of prompt engineering.
 
 ### MCPs Are Key
 
@@ -178,6 +178,7 @@ The future of software development belongs to those who can combine **judgment, 
 
 <div class="revisions">
   <h2>Significant revisions</h2>
+  <p><em>2025, Dec 31</em>: Mentions the concept "context engineering".</p>
   <p><em>2025, Dec 27</em>: Rewrite of some key sentences, for clarity and style. Added some links.</p>
   <p><em>2025, Dec 25</em>: Original draft published.</p>
 </div>
