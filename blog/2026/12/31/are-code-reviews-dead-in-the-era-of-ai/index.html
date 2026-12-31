@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<!--[if IEMobile 7 ]><html class="no-js iem7"><![endif]-->
+<!--[if lt IE 9]><html class="no-js lte-ie8"><![endif]-->
+<!--[if (gt IE 8)|(gt IEMobile 7)|!(IEMobile)|!(IE)]><!--><html class="no-js" lang="en"><!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  
+    <title>Are Code Reviews Dead in the Era of AI? - Blog @romenrg</title>
+  
+
+  <meta name="author" content="Romén Rodríguez-Gil">
+
+  
+  <meta name="description" content="AI coding agents are generating more code than humans can review. Should Software Engineers shift from reviewing source code to reviewing intent, specifications and evidence of correctness?">
+  <meta name="keywords" content="AI code review, agentic coding, software engineering, developer productivity, prompt engineering, spec-driven development, AI-generated code, collective code ownership, software quality">
+
+  <!-- http://t.co/dKP3o1e -->
+  <meta name="HandheldFriendly" content="True">
+  <meta name="MobileOptimized" content="320">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+  <link rel="canonical" href="https://www.romenrg.com/blog/2026/12/31/are-code-reviews-dead-in-the-era-of-ai/">
+  <link href="/favicon.png" rel="icon">
+  <link href="/stylesheets/screen.css" media="screen, projection" rel="stylesheet" type="text/css">
+  <script src="/javascripts/modernizr-2.0.js"></script>
+  <script src="/javascripts/ender.js"></script>
+  <script src="/javascripts/octopress.js" type="text/javascript"></script>
+  <link href="/atom.xml" rel="alternate" title="Blog @romenrg" type="application/atom+xml">
+  
+    <meta property="twitter:card" content="summary">
+    <meta property="twitter:site" content="romenrg">
+    <meta property="twitter:url" content="https://www.romenrg.com/blog/2026/12/31/are-code-reviews-dead-in-the-era-of-ai/">
+    <meta property="twitter:title" content="Are Code Reviews Dead in the Era of AI?">
+    <meta property="twitter:description" content="AI coding agents are generating more code than humans can review. Should Software Engineers shift from reviewing source code to reviewing intent, specifications and evidence of correctness?">
+    <meta property="twitter:image" content="https://www.romenrg.com/images/are-code-reviews-dead-cover.jpg">
+
+<!--Fonts from Google"s Web font directory at http://google.com/webfonts -->
+<link href="https://fonts.googleapis.com/css?family=PT+Serif:regular,italic,bold,bolditalic" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css?family=PT+Sans:regular,italic,bold,bolditalic" rel="stylesheet" type="text/css">
+
+  
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GW6RWLPWS"></script>
+  <script>
+    var host = window.location.hostname;
+    if (host != "localhost") {
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-7GW6RWLPWS');
+      gtag('config', 'UA-34189452-1');
+    }
+  </script>
+
+
+</head>
+
+<body   >
+  <header role="banner"><hgroup>
+  <h1><a href="/">Blog @romenrg</a></h1>
+  
+    <h2>Thoughts and experiences; about Software, Internet and Entrepreneurship.</h2>
+  
+</hgroup>
+
+</header>
+  <nav role="navigation"><ul class="subscription" data-subscription="rss">
+  <li><a href="/atom.xml" rel="subscribe-rss" title="subscribe via RSS">RSS</a></li>
+  
+</ul>
+  
+<form action="https://google.com/search" method="get">
+  <fieldset role="search">
+    <input type="hidden" name="q" value="site:www.romenrg.com" />
+    <input class="search" type="text" name="q" results="0" placeholder="Search"/>
+  </fieldset>
+</form>
+  
+<ul class="main-navigation">
+  <li><a href="/">Home</a></li>
+  <li><a href="/blog/archives">Article Archive</a></li>
+  <li><a href="/talks/">Talks & Courses</a></li>
+  <li><a href="/about">About Me</a></li>
+</ul>
+
+</nav>
+  <div id="main">
+    <div id="content">
+      <div>
+<article class="hentry" role="article">
+  
+  <header>
+    
+      <h1 class="entry-title">Are Code Reviews Dead in the Era of AI?</h1>
+    
+    
+      <p class="meta">
+        
+
+
+
+
+
+
+
+
+  
+
+
+
+  
+<time datetime="2026-12-31T12:02:00+00:00" pubdate data-updated="true">Dec 31<span>st</span>, 2026</time>
+        
+      </p>
+    
+  </header>
+
+
+<div class="entry-content"><p><em>Code is cheap. Engineering judgment isn&#8217;t.</em></p>
+
+<p>Last year, I wrote about how <a href="https://www.romenrg.com/blog/2025/12/25/vibe-coding-vs-prompt-engineering-ai-and-the-future-of-software-development/">AI agents were changing the way I build software</a>, and why I saw them as a way to amplify the skills, judgment, and context of Software Engineers.</p>
+
+<p>One year later, I&#8217;m even more convinced of their potential. But, I&#8217;m also increasingly aware of some of the less obvious consequences of their adoption. One example being the impact in Code Reviews.</p>
+
+<p><img src="/images/are-code-reviews-dead-cover.jpg" alt="A Software Engineer facing a stream of AI-generated code changes" /></p>
+
+<p>In May, <a href="https://x.com/fran_reyes">Fran Reyes</a> and I hosted a discussion at Agile &amp; Craftsmanship Canarias titled <a href="https://youtu.be/UHa7JZQZbSM">Code Reviews: The Good, The Bad, and The AIgly</a> (also see the <a href="https://docs.google.com/presentation/d/1V3cD3Z21Xkqw5nOutL3dGsPHv00_-PNfmvkIrluRtMM">slides</a>). We revisited the purpose of Code Reviews and how their role might evolve. And now, almost eight months later, I find many of the questions we raised even more relevant.</p>
+
+<p>Are Code Reviews, as we know them, still relevant? Or are we trying to preserve a practice conceived under assumptions that no longer hold?</p>
+
+<!-- More -->
+
+
+<p>At <a href="https://turo.com/">Turo</a>, I&#8217;m seeing some of the scenarios we were discussing back then: many more Pull Requests (PRs) get created per day, some are considerably larger (or more complex) than before; and increasingly capable AI agents end up reviewing the work produced by other AI agents, while human reviewers often feel overwhelmed by the or simply delegate their review efforts on those bot reviewers.</p>
+
+<p>Somewhat ironically, we are relying on AI to address a problem that the adoption of AI itself has contributed to creating.</p>
+
+<h2>The Code Review Bottleneck</h2>
+
+<p>Two years ago, in my article <a href="https://www.romenrg.com/blog/2024/12/31/on-software-engineers-productivity-beyond-misleading-metrics/">On Software Engineers&#8217; Productivity: Beyond Misleading Metrics</a>, I argued against some of the traditional approaches to measuring the productivity of Software Engineers, particularly those based on the amount of code they produce.</p>
+
+<p>If the number of lines of code written was already a questionable productivity metric back then, what does it tell us today?</p>
+
+<p>Historically, an experienced engineer could often review a change in a fraction of the time it took another engineer to implement it. That assumption is increasingly being challenged.</p>
+
+<p>Nowadays, a Software Engineer can instruct an AI agent to implement a relatively complex feature, go for a coffee, and come back to a PR containing changes across dozens of files. The engineer expected to review that PR, however, may still need a considerable amount of time to understand the implications of those changes.</p>
+
+<p>And, of course, that engineer is likely generating PRs of their own in parallel.</p>
+
+<p>Producing code has become remarkably cheap. Understanding it, on the other hand, hasn&#8217;t necessarily become proportionally cheaper.</p>
+
+<p>During our talk, we debated <a href="https://youtu.be/UHa7JZQZbSM?t=7202">whether the problem was the size or the number of changes</a>. I think it&#8217;s both. Smaller PRs reduce the cognitive load of each review, but they don&#8217;t necessarily solve the problem if there are many more of them.</p>
+
+<p><img src="/images/code-review-bottleneck.png" alt="Conceptual comparison of a traditional development workflow and an AI-assisted workflow, showing how faster code generation can create a queue at the review stage" /></p>
+
+<p>As Addy Osmani discusses in his article on <a href="https://addyosmani.com/blog/agentic-code-review/">Agentic Code Review</a>, the relative difficulty of producing code and establishing whether we can trust it has changed. Gergely Orosz has also explored <a href="https://newsletter.pragmaticengineer.com/p/what-is-happening-with-code-reviews">how engineering organizations are adapting their Code Review practices</a> to this increase in the volume of code being produced.</p>
+
+<p>From an economic perspective, I find this particularly interesting. We&#8217;ve reduced the cost for individual engineers to generate work for other engineers. An engineer might perceive a substantial improvement in their own productivity while inadvertently increasing the workload of the rest of the team.</p>
+
+<p>Are we actually becoming more productive as Software Engineering teams? Or are we, at least in some cases, simply moving the bottleneck elsewhere?</p>
+
+<h2>When AI Reviews AI</h2>
+
+<p>Last year I advocated using AI agents as first-pass reviewers, freeing up humans to focus on architecture, intent and risk. I still think there&#8217;s considerable value in that approach.</p>
+
+<p>However, consider an increasingly plausible scenario:</p>
+
+<ol>
+<li>A Software Engineer instructs an AI agent to implement a feature.</li>
+<li>The agent creates a PR.</li>
+<li>Another AI agent reviews the PR and provides feedback.</li>
+<li>The original agent addresses that feedback.</li>
+<li>The human reviewer, seeing that the tests pass and that the automated review comments have been addressed, approves the PR.</li>
+</ol>
+
+
+<p>How much value did the human reviewer actually provide in this process? And would the outcome have been any different had we removed the human reviewer from the equation altogether?</p>
+
+<p>I&#8217;m not suggesting that AI agents shouldn&#8217;t review code produced by other AI agents. On the contrary, there is value in having different agents examine a solution with different contexts and responsibilities.</p>
+
+<p>However, as we discussed in May, there is a <a href="https://youtu.be/UHa7JZQZbSM?t=6524">potential bias introduced by an AI review</a>. Humans would then find it quite natural to focus on the parts of a change the agent has already highlighted.</p>
+
+<p>Two reviewers don&#8217;t necessarily provide two independent assessments. What if the AI reviewer has overlooked a fundamental problem and, by framing the review for us, makes us less likely to notice it ourselves?</p>
+
+<p>What I question now, to some degree, is the value of retaining a human approval step when that approval might be little more than a formality.</p>
+
+<p><strong>Having a human in the loop doesn&#8217;t necessarily imply that meaningful human judgment is being exercised.</strong></p>
+
+<h2>Why Do We Review Code, Anyway?</h2>
+
+<p>In his <a href="https://arxiv.org/abs/2606.13175">The End of Code Review: Coding Agents Supersede Human Inspection</a> position paper, Martin Monperrus argues that traditional human Code Reviews are no longer a necessary component of a software quality pipeline, on the premise that coding agents can fulfill their objectives more efficiently.</p>
+
+<p>It&#8217;s a provocative position. It also brings me back to one of the first questions we posed in our discussion in May: why do we review code in the first place?</p>
+
+<p>First, let&#8217;s distinguish between Code Reviews and Pull Request Reviews. We often use both terms interchangeably, but reviewing each other&#8217;s work doesn&#8217;t have to be asynchronous, or happen after implementation. Pair Programming, for instance, enables continuous, synchronous review.</p>
+
+<p>As a big advocate of <a href="https://www.romenrg.com/blog/2022/12/31/its-not-remote-work-async-work-is-the-real-paradigm-shift/">asynchronous work</a> these days, I appreciate the PR-based model. But it&#8217;s only one way to achieve the objectives of peer review.</p>
+
+<p>Throughout my career, I&#8217;ve come to appreciate Code Reviews for a number of reasons beyond detecting bugs:</p>
+
+<ul>
+<li>Challenging implementation and architectural decisions.</li>
+<li>Ensuring consistency across a codebase.</li>
+<li>Sharing knowledge about different parts of a system.</li>
+<li>Mentoring other Software Engineers.</li>
+<li>Promoting collective code ownership.</li>
+</ul>
+
+
+<p>Reviewing someone else&#8217;s code exposes us to parts of the system we might not otherwise interact with, alternative approaches to solving problems, and occasionally flaws in our own reasoning. If we delegate all Code Reviews to AI, we might achieve some of their original objectives while sacrificing others.</p>
+
+<p>This is particularly relevant to the notion of <em>comprehension debt</em>, discussed by Addy Osmani in <a href="https://addyosmani.com/blog/the-80-problem-in-agentic-coding/">The 80% Problem in Agentic Coding</a>: we can accumulate working code faster than we develop an understanding of it.</p>
+
+<p>But there is an assumption underlying that concern that I think deserves to be challenged.</p>
+
+<p>Do we actually need to understand all that code?</p>
+
+<h2>From Code Reviews to Prompt Reviews</h2>
+
+<p><a href="https://youtu.be/UHa7JZQZbSM?t=6601">One of the scenarios I brought up during our discussion in May</a> was that of engineers including the prompts they had used to generate code in the PR descriptions, and human reviewers approving the prompts rather than inspecting the resulting code (which was being reviewed by an AI agent).</p>
+
+<p>I find this approach particularly interesting.</p>
+
+<p>In many cases, these are the questions I&#8217;m most interested in as a reviewer:</p>
+
+<ul>
+<li>What problem are we trying to solve?</li>
+<li>What assumptions are we making?</li>
+<li>Why have we chosen this particular approach over the alternatives?</li>
+<li>What constraints do we need to respect?</li>
+<li>How does this change fit into the broader architecture?</li>
+</ul>
+
+
+<p>By the time a PR is created, many of these decisions have already been made.</p>
+
+<p>Wouldn&#8217;t it make more sense to have some of those discussions <em>before</em> generating the code?</p>
+
+<p>We&#8217;ve done this for decades through design documents, RFCs, ADRs, etc. What&#8217;s changing is the relative cost of implementation, and therefore when such discussions make economic sense.</p>
+
+<p>There are already some interesting developments in this area, including <a href="https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html">Spec-Driven Development</a>, and the <a href="https://www.martinfowler.com/articles/structured-prompt-driven/">Structured-Prompt-Driven Development</a> approach that Wei Zhang describes, in which Thoughtworks teams treat structured prompts as version-controlled engineering artifacts.</p>
+
+<p>That being said, reviewing prompts exclusively has its limitations. The same prompt can result in different implementations, depending on the agent, its context, its tools and the decisions it makes along the way.</p>
+
+<p>Knowing what we asked an agent to do doesn&#8217;t establish that it actually did it.</p>
+
+<p>Perhaps what we should be reviewing is a more comprehensive, persistent representation of our intent: a specification, accompanied by evidence that the implementation satisfies it.</p>
+
+<p>There is also a middle ground between the traditional approach and the one where we never read the generated code. <a href="https://youtu.be/UHa7JZQZbSM?t=8888">Towards the end of the session in May</a>, we discussed an iterative approach in which engineers review a specification, generate an implementation, challenge decisions made by the agent, and update the code <em>and</em> the specification as they learn more about the problem.</p>
+
+<p>We can already reduce the cognitive load on reviewers by focusing on the decisions that matter, without necessarily giving up code inspection.</p>
+
+<p>An interesting counterargument from the discussion: sufficiently detailed specifications can be longer than the code they produce. If we end up describing the whole implementation in a less precise language, have we gained much? The value of a specification lies in capturing intent and constraints without unnecessarily prescribing implementation details.</p>
+
+<h2>Should We Start Treating Code as a Black Box?</h2>
+
+<p>Throughout the history of Software Engineering, we&#8217;ve progressively increased the level of abstraction at which we operate.</p>
+
+<p>Most of us don&#8217;t review the assembly code generated by our compilers. Similarly, when we use a third-party library, interact with a database, or consume an external API, we don&#8217;t normally need to understand their internal implementations.</p>
+
+<p>We care about their behavior, their interfaces, their guarantees and their limitations.</p>
+
+<p>We effectively treat them as <em>black boxes</em>.</p>
+
+<p>Could we eventually start treating our own source code in a similar manner?</p>
+
+<p>Imagine a relatively self-contained software component for which we have:</p>
+
+<ul>
+<li>A well-defined interface and specification of its expected behavior.</li>
+<li>Explicit constraints regarding security, performance, reliability, etc.</li>
+<li>A comprehensive set of independently defined tests and other verification mechanisms.</li>
+<li>Sufficient observability to understand its behavior in production.</li>
+</ul>
+
+
+<p><img src="/images/code-as-a-black-box.png" alt="An AI-generated implementation treated as a black box, governed by a specification and independently verified against its expected behavior and constraints" /></p>
+
+<p>If an AI agent can generate an implementation that satisfies those requirements, to what extent do we actually care about the specifics of that implementation?</p>
+
+<p>And if another agent can subsequently generate a completely different implementation that satisfies those very same requirements, would we necessarily consider that a problem?</p>
+
+<p>We <a href="https://youtu.be/UHa7JZQZbSM?t=6800">debated a similar analogy in May</a>: could natural language become the next level of abstraction at which we build software?</p>
+
+<p>There is an important difference, though. Compilers translate programs with defined language semantics; AI agents interpret potentially ambiguous and incomplete instructions. Passing tests alone can&#8217;t establish that a specification is complete, or that the implementation has no undesirable behaviors. We&#8217;d need to be considerably better at expressing and verifying our requirements.</p>
+
+<h2>Understanding the Code vs Understanding the System</h2>
+
+<p>An engineer might not need to understand the implementation details of a service&#8217;s caching mechanism. They should, however, understand its implications in terms of data consistency.</p>
+
+<p>Similarly, an engineer might not need to know how a payment processing component is implemented, but should understand its guarantees regarding idempotency, what happens when a payment fails halfway through the process, and how the system recovers from such a failure.</p>
+
+<p>My concern is not necessarily that engineers might understand fewer lines of code in the future, but that they might understand less about the systems they are responsible for.</p>
+
+<p>These are two very different things.</p>
+
+<p>Treating a component as a black box implies being able to reason about it without knowing its internals. If the only place where important business rules are captured is within an implementation that nobody understands, we haven&#8217;t increased our level of abstraction. We&#8217;ve simply lost knowledge about our system.</p>
+
+<p>And, for now at least, we still need engineers who can go beneath those abstractions when things don&#8217;t behave as expected.</p>
+
+<p>How do we ensure that the next generation of Software Engineers develops those skills if they spend considerably less time writing and reviewing code? It&#8217;s another question we raised in May, and one I don&#8217;t think we have a good answer to yet.</p>
+
+<h2>Could Source Code Become a Disposable Artifact?</h2>
+
+<p>As I discussed a few years ago in my article on <a href="https://www.romenrg.com/blog/2020/12/30/software-projects-vs-software-products/">Software Projects vs Software Products</a>, software products are continuously evolving entities. The ability to accommodate change is fundamental to their long-term success.</p>
+
+<p>But what happens if, in certain contexts, the cost of replacing an implementation becomes substantially lower than the cost of maintaining it?</p>
+
+<p>Could the most valuable assets of a software company eventually become its accumulated domain knowledge, its specifications, its architectural decisions, and the mechanisms it has established to verify the behavior of its software?</p>
+
+<p>This would have interesting implications for our understanding of <em>Technical Debt</em>. Some forms of debt might become less relevant if replacing an implementation becomes sufficiently cheap. Others, particularly those related to architecture, data models and poorly understood business requirements, could become even more consequential.</p>
+
+<p>Giuseppe Destefanis and Daniel Graziotin explore a similar idea in their recent position paper, <a href="https://arxiv.org/abs/2612.26924">Nobody Reads the Code Anymore. Time for Software Engineering!</a>, proposing a shift away from human inspection of code towards requirements, risk and independent verification.</p>
+
+<p>The difficulty, of course, is not just regenerating code. It is establishing that the new implementation is an adequate replacement for the existing one, including all the undocumented behaviors that users and other systems may have come to rely on.</p>
+
+<h2>Rethinking Code Reviews</h2>
+
+<p>I don&#8217;t think most Software Engineering organizations are ready to abandon human Code Reviews. However, I would like to see us experimenting with the following:</p>
+
+<ul>
+<li><strong>Review intent earlier.</strong> Challenge requirements, assumptions and proposed solutions before generating the implementation, when the nature of the change warrants it. Keep the relevant specifications and code in sync as the solution evolves.</li>
+<li><strong>Verify independently.</strong> An agent that generates both an implementation and its tests might produce two artifacts that reflect the same misunderstanding. We need verification mechanisms grounded in independently established requirements and protected from inappropriate changes. The recent article <a href="https://martinfowler.com/articles/tests-as-data.html">Tests as Data</a> illustrates an interesting approach to this problem.</li>
+<li><strong>Apply scrutiny in proportion to risk.</strong> A mechanical refactoring in an isolated component and a change to authorization logic shouldn&#8217;t necessarily go through the same review process. And where an independent human assessment is warranted, consider having the human reviewer form an initial judgment before looking at the AI review.</li>
+<li><strong>Keep changes reviewable.</strong> As long as we expect our colleagues to review our code, we have a responsibility to make that process manageable for them. That means caring about the size of individual PRs as well as the total amount of work we are asking others to review.</li>
+<li><strong>Preserve collective understanding.</strong> If reviewing each other&#8217;s code stops being one of the main mechanisms through which engineers learn about their systems, we need to deliberately share that knowledge in other ways, through design discussions, documentation, pairing, etc.</li>
+</ul>
+
+
+<p><img src="/images/from-code-review-to-engineering-review.png" alt="A potential evolution of the review workflow, with human review of intent and evidence, automated verification and additional implementation review when warranted by risk" /></p>
+
+<p>Ironically, some practices that might enable us to move away from traditional Code Reviews have been around for decades: Design by Contract, Test-Driven Development, Property-Based Testing, etc. Perhaps AI will make them considerably more economically viable.</p>
+
+<h2>So… Are Code Reviews Dead?</h2>
+
+<p>Not quite. At least, not yet.</p>
+
+<p>But the decline of asynchronous PR reviews, the decline of human source code inspection, and the decline of peer review itself are three very different things. I don&#8217;t expect the first two necessarily to imply the third.</p>
+
+<p>As I argued in <a href="https://www.romenrg.com/blog/2018/12/29/what-makes-a-great-software-engineer/">What Makes a Great Software Engineer</a> long before AI agents, many of the skills that make us good at our jobs transcend the particular technologies we work with. I suspect this will prove especially relevant over the next few years.</p>
+
+<p>Could source code, as we know it today, eventually become what assembly code is to most of us? I don&#8217;t know. And I suspect the answer will differ substantially depending on the type of software we are building.</p>
+
+<p>What I do believe, however, is that as writing code becomes cheaper, engineering judgment (deciding what to build, what guarantees it should provide, and how to verify them) becomes increasingly valuable.</p>
+
+<p>Perhaps the question we should be asking ourselves is not how to review more code, but whether <em>code</em> is still the right thing for us to review.</p>
+</div>
+
+
+  <footer>
+    <p class="meta">
+      
+  
+
+<span class="byline author vcard">Posted by <span class="fn">Romén Rodríguez-Gil</span></span>
+
+      
+
+
+
+
+
+
+
+
+  
+
+
+
+  
+<time datetime="2026-12-31T12:10:00+00:00" class="updated">Updated Dec 31<span>st</span>, 2026</time>
+      
+
+<span class="categories">
+  
+    <a class='category' href='/blog/categories/management/'>Management</a>, <a class='category' href='/blog/categories/software-development/'>Software Development</a>
+  
+</span>
+
+
+    </p>
+    
+      <div class="sharing">
+  
+  <a href="http://twitter.com/share" class="twitter-share-button" data-url="https://www.romenrg.com/blog/2026/12/31/are-code-reviews-dead-in-the-era-of-ai/" data-via="romenrg" data-counturl="https://www.romenrg.com/blog/2026/12/31/are-code-reviews-dead-in-the-era-of-ai/" >Tweet</a>
+  
+  
+  
+</div>
+
+    
+    <p class="meta">
+      
+        <a class="basic-alignment left" href="/blog/2025/12/25/vibe-coding-vs-prompt-engineering-ai-and-the-future-of-software-development/" title="Previous Post: Vibe Coding vs Prompt Engineering: AI and the Future of Software Development">&laquo; Vibe Coding vs Prompt Engineering: AI and the Future of Software Development</a>
+      
+      
+    </p>
+  </footer>
+</article>
+
+  <section>
+    <h1>Comments</h1>
+    <div id="disqus_thread" aria-live="polite"><noscript>Please enable JavaScript to view the <a href="http://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+</div>
+  </section>
+
+</div>
+
+<aside class="sidebar">
+  
+    <section>
+  <h1>Latest Posts</h1>
+  <ul id="recent_posts">
+    
+      <li class="post">
+        <a href="/blog/2026/12/31/are-code-reviews-dead-in-the-era-of-ai/">Are Code Reviews Dead in the Era of AI?</a>
+      </li>
+    
+      <li class="post">
+        <a href="/blog/2025/12/25/vibe-coding-vs-prompt-engineering-ai-and-the-future-of-software-development/">Vibe Coding vs Prompt Engineering: AI and the Future of Software Development</a>
+      </li>
+    
+      <li class="post">
+        <a href="/blog/2024/12/31/on-software-engineers-productivity-beyond-misleading-metrics/">On Software Engineers' Productivity: Beyond Misleading Metrics</a>
+      </li>
+    
+      <li class="post">
+        <a href="/blog/2023/12/31/building-resilience-overcoming-adversity-and-finding-balance/">Building Resilience: Overcoming Adversity and Finding Balance</a>
+      </li>
+    
+      <li class="post">
+        <a href="/blog/2022/12/31/its-not-remote-work-async-work-is-the-real-paradigm-shift/">It’s not remote work. Async work is the real paradigm shift</a>
+      </li>
+    
+      <li class="post">
+        <a href="/blog/2021/07/17/genetic-algorithms-figuring-out-startup-life-choices/">Genetic Algorithms Figuring out Startup Life Choices</a>
+      </li>
+    
+  </ul>
+</section>
+<section>
+  <h1>About Me</h1>
+
+  <p>I'm Romén Rodríguez-Gil, a Lifelong Learner who started building software ~20 years ago; who seeks continuous improvement, and cares about the human side of technology.</p>
+
+  <p>As a Software Engineer and Digital Entrepreneur, I've worked in several software companies, research teams and startups, wearing many different hats.</p>
+
+  <p>Big advocate of knowledge-sharing, innovation and <a href="https://en.wikipedia.org/wiki/Open-source_software">OSS</a>; I've learned a lot from others in the Internet. With this blog, I try to give back to the community, sharing thoughts and experiences.</p>
+
+  <a href="/about/">Read more about me</a>
+</section>
+
+
+<section>
+  <h1>Latest Tweets</h1>
+  <a class="twitter-timeline" data-chrome="nofooter transparent noheader" data-tweet-limit="3" href="https://twitter.com/romenrg">Tweets by romenrg</a> <script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script></section>
+  <a href="https://twitter.com/romenrg" class="twitter-follow-button" data-show-count="false">Follow @romenrg</a><script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+
+
+
+
+  
+</aside>
+
+
+    </div>
+  </div>
+  <footer role="contentinfo"><p>
+  Copyright &copy; 2026 - Romén Rodríguez-Gil -
+  <span class="credit">Powered by <a href="http://octopress.org">Octopress</a></span>
+</p>
+
+
+</footer>
+  
+
+<script type="text/javascript">
+      var disqus_shortname = 'romenrgblog';
+      
+        
+        // var disqus_developer = 1;
+        var disqus_identifier = 'https://www.romenrg.com/blog/2026/12/31/are-code-reviews-dead-in-the-era-of-ai/';
+        var disqus_url = 'https://www.romenrg.com/blog/2026/12/31/are-code-reviews-dead-in-the-era-of-ai/';
+        var disqus_script = 'embed.js';
+      
+    (function () {
+      var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
+      dsq.src = 'https://' + disqus_shortname + '.disqus.com/' + disqus_script;
+      (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+    }());
+</script>
+
+
+
+
+
+
+
+  <script type="text/javascript">
+    (function(){
+      var twitterWidgets = document.createElement('script');
+      twitterWidgets.type = 'text/javascript';
+      twitterWidgets.async = true;
+      twitterWidgets.src = 'https://platform.twitter.com/widgets.js';
+      document.getElementsByTagName('head')[0].appendChild(twitterWidgets);
+    })();
+  </script>
+
+
+
+
+
+</body>
+</html>
